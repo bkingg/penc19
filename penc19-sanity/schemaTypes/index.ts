@@ -5,6 +5,16 @@ import textWithLinksBlock from './textWithLinksBlock'
 import siteSettingsType from './siteSettings'
 import galleryType from './galleryType'
 import pageType from './pageType'
+import mediaItem from './mediaItem'
+import {
+  visitSlot,
+  visitRequest,
+  eventRegistration,
+  capacityCounter,
+  donation,
+  inquiry,
+  newsletterSubscriber,
+} from './operations'
 
 // Sections
 import richTextSection from './richTextSection'
@@ -25,6 +35,16 @@ export const schemaTypes = [
   videoType,
   textWithLinksBlock,
   siteSettingsType,
+  mediaItem,
+
+  // Website operations
+  visitSlot,
+  visitRequest,
+  eventRegistration,
+  capacityCounter,
+  donation,
+  inquiry,
+  newsletterSubscriber,
 
   // Sections
   richTextSection,
