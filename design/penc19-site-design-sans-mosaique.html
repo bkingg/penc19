@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Penc 1.9 Site Design</title>
+<meta name="description" content="Maquette du site d'Atelier Penc 1.9, atelier-galerie sur l'île de Ngor, Dakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a museum website, confident and welcoming, quieter wherever money appears
+   IDEA the island gallery as one of the artist's canvases crossed with a painted pirogue: colour fields, stripes, numbers and codes
+   PICTURE the gallery's own photographs (artist, red stairwell, blue roof, terrace, pirogues); in the visit band the booking card is the picture
+   COLOUR white ground and ink; the gallery's red and Ngor ocean blue lead together, pirogue yellow supports; red for actions, blue for selections
+   TYPE Archivo expanded 800 for display, Archivo 400 for text
+   LAYOUT laptop: utility bar, sticky header, free-admission strip, photo with a coloured caption panel beside it; phone: photo, panel, sticky booking bar */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1220);--ink:light-dark(#121418,#f1efe9);--mut:light-dark(#4b525c,#b3b8c2);--line:light-dark(#d8dbe0,#2a3349);--card:light-dark(#fff,#141c2d);--soft:light-dark(#f4f1ea,#131a2a);--blue:light-dark(#0b3d91,#123a86);--bt:light-dark(#0b3d91,#9dbbff);--yel:#f6c21c;--red:light-dark(#c8231b,#ff6b5f);--fc:light-dark(#c8231b,#f6c21c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:84px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;font-stretch:112%;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.4vw,52px)}
+h2{font-size:clamp(30px,3.4vw,44px)}
+h3{font-size:20px;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--fc);outline-offset:2px}
+.wrap{max-width:1240px;margin-inline:auto}
+.bx{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(44px,6vw,88px)}
+.skip{position:absolute;left:-999px;top:8px;z-index:60;background:var(--card);padding:10px 14px}
+.skip:focus{left:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;background:#c8231b;color:#fff;border:2px solid #c8231b;font:700 16px/1.1 Archivo,sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{filter:brightness(1.12)}
+.btn.y{background:var(--yel);border-color:var(--yel);color:#121418}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn.sm{min-height:44px;padding:0 14px;font-size:15px;white-space:nowrap}
+.wide{width:100%}
+.more{font-weight:700;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:2px;white-space:nowrap}
+.note{font-size:14px;color:var(--mut)}
+.fine{font-size:14px;color:var(--mut)}
+.util{background:#121418;color:#f1efe9;font-size:14px}
+.util .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:40px}
+.util nav{display:flex;gap:18px;margin-left:auto}
+.util a{text-decoration:none}
+.util a[aria-current]{text-decoration:underline;text-underline-offset:4px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--yel);margin-right:8px}
+.hd{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:3px solid #c8231b}
+.hd-in{display:flex;align-items:center;gap:20px;min-height:72px}
+.logo{display:grid;text-decoration:none;line-height:1}
+.logo b{font-weight:900;font-size:27px;font-stretch:125%;letter-spacing:-.03em}
+.logo span{font-size:13px;color:var(--mut);margin-top:5px}
+.main{display:flex;margin-left:auto}
+.main a{padding:10px 11px;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.main a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.menu{display:none;min-height:44px;padding:0 16px;background:none;border:2px solid var(--ink);color:var(--ink);font:700 15px Archivo,sans-serif;cursor:pointer}
+#drawer{padding-bottom:16px}
+#drawer a{display:block;padding:14px 0;border-top:1px solid var(--line);font-weight:800;font-stretch:112%;font-size:20px;text-decoration:none}
+.freebar{background:var(--yel);color:#121418;font-size:15px}
+.freebar .wrap{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding-block:11px}
+.freebar a{font-weight:700;margin-left:auto}
+.hero{position:relative}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}
+.slide .ph{height:clamp(440px,42vw,600px)}
+.ph{position:relative;overflow:hidden;background:var(--soft);margin:0}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cap{background:#b4201a;color:#fff;padding:clamp(24px,3vw,48px) max(5vw,16px) 104px clamp(24px,3vw,48px);display:grid;gap:16px;align-content:end;justify-items:start;--fc:#f6c21c}
+.cap.b{background:#0b3d91}
+.cap.k{background:#121418}
+.cap .when{color:var(--yel)}
+.cap p:not(.when){font-size:17px;max-width:30em}
+.when{font-weight:700;font-size:15px;color:var(--bt)}
+.cap .row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:4px}
+.ctl{position:absolute;right:max(5vw,16px);bottom:28px;display:flex;align-items:center;gap:6px;color:#fff}
+.credit{font-size:13px;color:var(--mut);margin-top:8px}
+.sig{width:200px;height:auto;display:block;margin-top:4px}
+.ph figcaption,.vfig figcaption{font-size:14px;margin-top:8px}
+.vfig{margin:24px 0 0}
+.vfig .ph{aspect-ratio:16/9}
+.vfig figcaption{color:rgba(255,255,255,.85)}
+.sfig{margin:24px 0 0}
+.sfig .ph{aspect-ratio:16/10}
+.past{margin-top:18px;font-size:15px;color:var(--mut)}
+.news{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between;padding-bottom:36px;margin-bottom:36px;border-bottom:1px solid var(--line)}
+.news form{display:flex;gap:8px;flex:1 1 360px;max-width:520px}
+.news input{flex:1}
+.news p{margin-top:6px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sig{filter:invert(1)}}
+:root[data-theme=dark] .sig{filter:invert(1)}
+.ctl button,.rb button{width:44px;height:44px;border:2px solid currentColor;background:transparent;color:inherit;font:700 20px Archivo,sans-serif;cursor:pointer}
+.ctl span{min-width:52px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.acts{border-bottom:1px solid var(--line)}
+.acts-g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-left:1px solid var(--line)}
+.acts a{display:flex;flex-direction:column;gap:10px;padding:24px 20px;border-right:1px solid var(--line);text-decoration:none}
+.acts a:hover b{text-decoration:underline}
+.acts svg{width:32px;height:32px;flex:none;fill:none;stroke:var(--red);stroke-width:2}
+.acts b{font-weight:800;font-stretch:108%;font-size:19px;line-height:1.15}
+.acts span{color:var(--mut);font-size:15px;display:block;margin-top:4px}
+.acts i{display:none;font-style:normal;font-size:22px;margin-left:auto}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.sh p{margin-top:10px}
+.prog{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+.feat{display:grid;gap:14px;justify-items:start}
+.feat .ph{width:100%;aspect-ratio:4/3}
+.feat h3{font-size:clamp(24px,2.4vw,30px)}
+.evs{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.evs li{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:18px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.evs time{display:grid;justify-items:center;line-height:1.1;font-weight:600;font-size:14px;color:var(--mut)}
+.evs time b{font-weight:900;font-stretch:110%;font-size:34px;line-height:1;color:var(--red)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.chip{font-size:13px;font-weight:700;padding:2px 8px;border:1.5px solid currentColor}
+.chip.free{background:var(--yel);color:#121418;border-color:var(--yel)}
+.chip.paid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.prem{color:var(--red)}
+.meta{color:var(--mut);font-size:15px;margin-top:6px}
+.soft{background:var(--soft)}
+.redb{background:#b4201a;color:#fff;--fc:#f6c21c}
+.redb .note,.redb .w span{color:rgba(255,255,255,.86)}
+.redb .m{border-color:transparent}
+.feat .when{color:var(--red)}
+.rb{display:flex;gap:8px}
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px}
+.w{flex:0 0 clamp(220px,23vw,290px);scroll-snap-align:start;margin:0}
+.w .ph{aspect-ratio:3/4}
+.w figcaption{display:grid;gap:2px;padding-top:12px}
+.w b{font-size:17px}
+.w span{color:var(--mut);font-size:14px}
+.sub{margin-top:40px}
+.media{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
+.m{background:var(--card);border:1px solid var(--line);padding:20px;display:grid;gap:8px;align-content:start}
+.m .ty{font-weight:700;font-size:14px;color:var(--bt)}
+.m p{font-size:15px;color:var(--mut)}
+.m a{font-weight:700;margin-top:6px}
+.visit{background:var(--blue);color:#fff;--fc:#f6c21c}
+.vg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:start}
+.lead{font-size:18px;margin-top:16px;max-width:36em}
+.facts{margin:28px 0 16px}
+.facts div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:13px 0;border-top:1px solid rgba(255,255,255,.3)}
+.facts dt{font-weight:700}
+.facts dd{margin:0}
+.visit .note{color:rgba(255,255,255,.82)}
+.book,.give{background:var(--card);color:var(--ink);padding:clamp(20px,2.6vw,34px)}
+.book{--fc:light-dark(#c8231b,#f6c21c)}
+.bf,.gf{display:grid;gap:16px}
+.step{font-weight:700;margin-bottom:-6px}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.day,.slot,.amt{border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.day{flex:0 0 74px;scroll-snap-align:start;display:grid;gap:2px;justify-items:center;padding:10px 4px}
+.day b{font-weight:800;font-size:24px;line-height:1}
+.day small,.slot small{font-size:13px;color:var(--mut)}
+.day[aria-pressed=true],.slot[aria-pressed=true],.amt[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.day[aria-pressed=true] small,.slot[aria-pressed=true] small{color:#fff}
+.day:disabled,.slot:disabled{cursor:not-allowed;background:var(--soft);opacity:.6}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.slot{min-height:58px;display:grid;justify-items:center;align-content:center;gap:2px}
+.slot b{font-size:18px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+label,.lb{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select{font:16px Archivo,sans-serif;min-height:46px;padding:0 12px;border:1.5px solid var(--mut);background:var(--card);color:var(--ink);border-radius:0;width:100%}
+input[aria-invalid=true]{border-color:var(--red)}
+.stp{display:flex;align-items:center;border:1.5px solid var(--mut);min-height:46px}
+.stp button{width:44px;height:43px;border:0;background:none;color:var(--ink);font:700 22px Archivo,sans-serif;cursor:pointer}
+.stp button:disabled{opacity:.35;cursor:not-allowed}
+.stp output{flex:1;text-align:center;font-weight:700}
+.err{color:var(--red);font-size:14px;font-weight:600}
+.err:empty{display:none}
+.sum{background:var(--soft);padding:12px 14px;font-weight:600}
+.ok{display:grid;gap:14px;justify-items:start}
+.ok h3{font-size:28px}
+.pend{font-weight:700;color:#121418;background:var(--yel);padding:4px 10px}
+.sup{background:var(--yel);color:#121418;--fc:#121418}
+.sg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.sg>div>p{font-size:18px;margin-top:16px;max-width:34em}
+.uses{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.uses li{border:2px solid #121418;padding:6px 12px;font-weight:700}
+.give{--fc:light-dark(#c8231b,#f6c21c)}
+.amts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.amt{min-height:52px;font-weight:800;font-size:17px;white-space:nowrap}
+.meths{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.meth{display:flex;flex-direction:row;align-items:center;gap:10px;border:1.5px solid var(--line);padding:12px;cursor:pointer;font-weight:700}
+.meth:has(input:checked){border-color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}
+.meth input{width:20px;min-height:20px;accent-color:var(--blue)}
+.mini{margin:0;display:grid;gap:6px;width:100%}
+.mini div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:12px;padding-top:6px;border-top:1px solid var(--line)}
+.mini dt{font-weight:700}
+.mini dd{margin:0}
+.gg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.gt{display:grid;gap:16px;justify-items:start}
+.gt p{font-size:17px;max-width:36em}
+.bar{display:flex;height:76px;margin-top:14px}
+.seg{display:flex;align-items:center;padding:0 14px;color:#fff;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ends{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;margin-top:6px;font-variant-numeric:tabular-nums}
+.ms{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 28px}
+.ms li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:4px 12px}
+.ms i{width:14px;height:14px;margin-top:7px}
+.ms b{font-weight:900;font-stretch:110%;font-size:28px;line-height:1}
+.ms span{grid-column:2;color:var(--mut);font-size:15px}
+.collab{background:#121418;color:#f1efe9;--fc:#f6c21c}
+.cg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px)}
+.cg>div{display:grid;gap:18px;justify-items:start;align-content:start}
+.cg>div>p{font-size:18px}
+.collab .fine{color:#b9bec7;font-size:14px}
+.formats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px}
+.formats li{padding:16px 0;border-top:1px solid #3a404b;display:grid;gap:4px}
+.formats b{font-size:17px}
+.formats span{color:#b9bec7;font-size:15px}
+.ft{position:relative;padding-block:64px 24px}
+.ft::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:linear-gradient(#c8231b 0 25%,#f6c21c 0 50%,#0b3d91 0 75%,#121418 0)}
+.fg{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
+.fg h3{font-size:17px;margin-bottom:10px}
+.fg p{margin-top:12px}
+.fg a{display:block;padding:5px 0;text-decoration:none}
+.fg a:hover{text-decoration:underline}
+.fg a.tel{display:inline;padding:0;font-weight:700;white-space:nowrap}
+.legal{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.mbar{display:none}
+@media(max-width:1080px){.main{display:none}.menu{display:inline-flex;align-items:center;margin-left:auto}}
+@media(max-width:900px){.acts-g{grid-template-columns:minmax(0,1fr);border-left:0}.acts a{flex-direction:row;align-items:center;gap:16px;border-right:0;border-bottom:1px solid var(--line);padding:16px 0}.acts a:last-child{border-bottom:0}.acts i{display:block}.prog,.vg,.sg,.gg,.cg{grid-template-columns:minmax(0,1fr)}.media{grid-template-columns:repeat(2,minmax(0,1fr))}.fg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.slide{grid-template-columns:minmax(0,1fr)}.slide .ph{height:auto;aspect-ratio:4/3}.cap{padding:24px max(5vw,16px) 88px;align-content:start}.ctl{bottom:24px;left:max(5vw,16px);right:auto}}
+@media(max-width:600px){.util .msg{display:none}.hd .btn{display:none}.evs li{grid-template-columns:50px minmax(0,1fr)}.evs .btn{grid-column:2;justify-self:start}.media,.fg,.ms,.formats{grid-template-columns:minmax(0,1fr)}.freebar a{margin-left:0}.mbar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--bg);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));transition:transform .25s}.mbar.off{transform:translateY(110%)}body{padding-bottom:72px}}
+@media(max-width:520px){.facts div,.mini div{grid-template-columns:minmax(0,1fr);gap:2px}.amts{grid-template-columns:repeat(2,minmax(0,1fr))}.row2{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Aller au contenu</a>
+
+<div class="util bx"><div class="wrap">
+  <p class="msg"><span class="dot"></span>Visites guidées gratuites, sur rendez-vous</p>
+  <nav aria-label="Liens utiles"><a href="#soutenir">Soutenir</a><a href="#contact">Contact</a><a href="#top" aria-current="true">FR</a><a href="#top" lang="en">EN</a></nav>
+</div></div>
+
+<header class="hd bx">
+  <div class="wrap hd-in">
+    <a class="logo" href="#top" aria-label="Atelier Penc 1.9, accueil"><b>Penc 1.9</b><span>Atelier · Île de Ngor</span></a>
+    <nav class="main" aria-label="Navigation principale">
+      <a href="#programme">Expositions & événements</a><a href="#oeuvres">Œuvres & médias</a><a href="#visiter">Visiter</a><a href="#galerie">La galerie</a><a href="#collaborer">Collaborer</a>
+    </nav>
+    <a class="btn" href="#visiter">Réserver une visite</a>
+    <button class="menu" id="mb" aria-expanded="false" aria-controls="drawer">Menu</button>
+  </div>
+  <nav class="wrap" id="drawer" aria-label="Menu" hidden>
+    <a href="#programme">Expositions & événements</a><a href="#oeuvres">Œuvres & médias</a><a href="#visiter">Visiter</a><a href="#galerie">La galerie</a><a href="#collaborer">Collaborer</a><a href="#soutenir">Soutenir</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<div class="freebar bx"><div class="wrap">
+  <p><b>L'entrée est gratuite.</b> Chaque visite est guidée, uniquement sur rendez-vous.</p>
+  <a href="#visiter">Préparer ma visite →</a>
+</div></div>
+
+<main id="main">
+<section class="hero" aria-roledescription="carrousel" aria-label="À la une">
+  <div class="slides" id="slides" tabindex="0">
+    <article class="slide" role="group" aria-roledescription="diapositive" aria-label="1 sur 3">
+      <figure class="ph"><img src="img/artiste-boubou-bleu.jpg" width="1290" height="860" alt="Abdoulaye Diallo, en boubou bleu, bras croisés sur un chemin de sable de l'île de Ngor" style="object-position:50% 35%"></figure>
+      <div class="cap">
+        <p class="when">Île de Ngor, Dakar</p>
+        <h1>Vivez l'art en vrai.</h1>
+        <p>Atelier Penc 1.9 est l'atelier-galerie d'Abdoulaye Diallo, sur l'île de Ngor. On y découvre les œuvres avec un guide, puis on en parle.</p>
+        <div class="row"><a class="btn y" href="#visiter">Réservez votre visite</a><a class="more" href="#galerie">Découvrir la galerie</a></div>
+      </div>
+    </article>
+    <article class="slide" role="group" aria-roledescription="diapositive" aria-label="2 sur 3">
+      <figure class="ph"><img src="img/ile-plage.jpg" width="1000" height="1778" loading="lazy" alt="La plage de l'île de Ngor et ses palmiers, vus depuis l'eau" style="object-position:50% 53%"></figure>
+      <div class="cap b">
+        <p class="when">Préparer sa visite</p>
+        <h2>Une galerie sur l'île</h2>
+        <p>Penc 1.9 se trouve à la 2ème Plage de l'île de Ngor, à quelques minutes de pirogue depuis la plage de Ngor.</p>
+        <div class="row"><a class="btn y" href="#visiter">Préparer ma visite</a></div>
+      </div>
+    </article>
+    <article class="slide" role="group" aria-roledescription="diapositive" aria-label="3 sur 3">
+      <figure class="ph"><img src="img/artiste-mur-rouge.jpg" width="1290" height="861" loading="lazy" alt="Abdoulaye Diallo, assis devant un mur rouge dans la galerie" style="object-position:50% 30%"></figure>
+      <div class="cap k">
+        <p class="when">Samedi 12 décembre · 16:30</p>
+        <h2>Conversation à la bibliothèque</h2>
+        <p>Un temps d'échange avec l'artiste autour des livres et des œuvres. Gratuit, sur inscription, 20 places.</p>
+        <div class="row"><a class="btn y" href="#programme">S'inscrire</a></div>
+      </div>
+    </article>
+  </div>
+  <div class="ctl"><button id="hp" aria-label="Diapositive précédente">←</button><span id="count" aria-live="polite">1 / 3</span><button id="hn" aria-label="Diapositive suivante">→</button></div>
+</section>
+
+<nav class="acts bx" aria-label="Accès rapides"><div class="wrap acts-g">
+  <a href="#visiter"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="21"/><path d="M4 13h24M10 4v6M22 4v6"/></svg><div><b>Réserver une visite gratuite</b><span>Choisir un créneau ouvert</span></div><i aria-hidden="true">→</i></a>
+  <a href="#programme"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8h22M5 16h22M5 24h14"/></svg><div><b>Voir le programme</b><span>Expositions, rencontres, ateliers</span></div><i aria-hidden="true">→</i></a>
+  <a href="#oeuvres"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22"/><path d="M9 23l6-8 4 5 3-3 3 6"/><circle cx="20" cy="11" r="2"/></svg><div><b>Découvrir les œuvres</b><span>Œuvres, vidéos, écrits</span></div><i aria-hidden="true">→</i></a>
+  <a href="#soutenir"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27S5 20 5 12a5.5 5.5 0 0 1 11-2 5.5 5.5 0 0 1 11 2c0 8-11 15-11 15z"/></svg><div><b>Soutenir le lieu</b><span>Contribution libre</span></div><i aria-hidden="true">→</i></a>
+  <a href="#collaborer"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="16" r="8"/><circle cx="20" cy="16" r="8"/></svg><div><b>Proposer une collaboration</b><span>Galeries, institutions</span></div><i aria-hidden="true">→</i></a>
+</div></nav>
+
+<section class="band bx" id="programme" aria-labelledby="prog-h">
+  <div class="wrap">
+    <div class="sh"><div><h2 id="prog-h">Expositions & événements</h2><p class="note">Programme d'exemple : dates, places et tarifs à valider par la galerie.</p></div><a class="more" href="#programme">Tout le programme →</a></div>
+    <div class="prog">
+      <article class="feat">
+        <figure class="ph"><img src="img/escalier-rouge.jpg" width="576" height="1024" loading="lazy" alt="Une toile d'Abdoulaye Diallo accrochée dans l'escalier rouge de la galerie, au-dessus de marches peintes" style="object-position:50% 20%"></figure>
+        <p class="when">Exposition permanente · visite guidée gratuite</p>
+        <h3>Codes, nombres et couleurs</h3>
+        <p>Les toiles d'Abdoulaye Diallo mêlent couleur et symboles, nombres et codes. La visite se termine à la bibliothèque, pour continuer la conversation.</p>
+        <a class="btn" href="#visiter">Réserver une visite guidée</a>
+      </article>
+      <div>
+        <ol class="evs" id="evs"></ol>
+        <p class="past"><b>Événements passés :</b> Grand Opening, 20 juin 2026. <a href="#programme">Voir les archives</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band bx redb" id="oeuvres" aria-labelledby="oe-h">
+  <div class="wrap">
+    <div class="sh"><div><h2 id="oe-h">Œuvres & médias</h2><p class="note">Penc 1.9 en images : l'atelier, la galerie et l'île. Photographies issues de penc19.com, crédits à préciser.</p></div><div class="rb"><button id="rp" aria-label="Photos précédentes">←</button><button id="rn" aria-label="Photos suivantes">→</button></div></div>
+    <div class="rail" id="rail" tabindex="0" aria-label="Penc 1.9 en images">
+      <figure class="w"><div class="ph"><img src="img/escalier-rouge.jpg" width="576" height="1024" loading="lazy" alt="Escalier aux murs rouges, une toile au mur et des marches peintes de motifs colorés"></div><figcaption><b>L'escalier rouge</b><span>Une toile de l'artiste veille sur les marches peintes.</span></figcaption></figure>
+      <figure class="w"><div class="ph"><img src="img/toit-bleu.jpg" width="576" height="1024" loading="lazy" alt="Toit bleu de la galerie avec des panneaux indicateurs, des cactus et un palmier"></div><figcaption><b>Le toit bleu</b><span>Panneaux indicateurs, cactus et palmiers.</span></figcaption></figure>
+      <figure class="w"><div class="ph"><img src="img/terrasse-ocean.jpg" width="576" height="1024" loading="lazy" alt="Terrasse au sol en mosaïque devant une pièce vitrée bleue, avec palmiers et océan"></div><figcaption><b>La terrasse</b><span>Sol en mosaïque, face à l'océan.</span></figcaption></figure>
+      <figure class="w"><div class="ph"><img src="img/pirogues-ngor.jpg" width="576" height="1024" loading="lazy" alt="Pirogues peintes devant une fresque murale à Ngor"></div><figcaption><b>Pirogues de Ngor</b><span>Couleurs de la traversée.</span></figcaption></figure>
+      <figure class="w"><div class="ph"><img src="img/vue-dakar.jpg" width="576" height="1024" loading="lazy" alt="Pirogue au drapeau du Sénégal et côte de Dakar au loin, parasols jaunes au premier plan"></div><figcaption><b>Face à Dakar</b><span>La côte, de l'autre côté de l'eau.</span></figcaption></figure>
+      <figure class="w"><div class="ph"><img src="img/ile-depuis-eau.jpg" width="1000" height="1778" loading="lazy" alt="Palmiers de l'île de Ngor vus au ras de l'eau"></div><figcaption><b>L'île depuis l'eau</b><span>Arrivée à la 2ème Plage.</span></figcaption></figure>
+    </div>
+    <h3 class="sub">L'artiste dans les médias</h3>
+    <div class="media">
+      <article class="m"><p class="ty">Article · anglais</p><h3>Reportage d'Audrey Lang, OkayAfrica</h3><p>2 juillet 2018. Visite de l'exposition à la bibliothèque de l'UCAD, pendant Dak'Art.</p><a href="#oeuvres">Lire l'article ↗</a></article>
+      <article class="m"><p class="ty">Article · français</p><h3>L'inauguration de Penc 1.9, EnQuête</h3><p>Juillet 2021. Un lieu qui réunit exposition, résidence, bibliothèque et espaces de réflexion.</p><a href="#oeuvres">Lire l'article ↗</a></article>
+      <article class="m"><p class="ty">Vidéo · exemple</p><h3>Dans l'atelier, sur l'île</h3><p>L'artiste présente sa démarche et le lieu. Crédit et droits à préciser.</p><a href="#oeuvres">Regarder</a></article>
+      <article class="m"><p class="ty">Écrits · exemple</p><h3>Textes de l'artiste</h3><p>Livres et articles écrits par Abdoulaye Diallo, à consulter sur place ou en ligne.</p><a href="#oeuvres">Parcourir</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="band bx visit" id="visiter" aria-labelledby="vi-h">
+  <div class="wrap vg">
+    <div>
+      <h2 id="vi-h">Visiter Penc 1.9</h2>
+      <p class="lead">L'entrée est gratuite et chaque visite est guidée. Les visites ont lieu uniquement sur rendez-vous : choisissez un créneau ouvert par l'équipe, puis attendez sa confirmation.</p>
+      <figure class="vfig"><div class="ph"><img src="img/pirogues-ngor.jpg" width="576" height="1024" loading="lazy" alt="Pirogues peintes de Ngor, qui assurent la traversée vers l'île" style="object-position:50% 66%"></div><figcaption>Les pirogues assurent la traversée entre Ngor et l'île.</figcaption></figure>
+      <dl class="facts">
+        <div><dt>Adresse</dt><dd>2ème Plage, Île de Ngor, Dakar</dd></div>
+        <div><dt>Accès</dt><dd>Traversée en pirogue depuis la plage de Ngor, en quelques minutes. Horaires et tarif de la traversée communiqués à la confirmation.</dd></div>
+        <div><dt>Durée</dt><dd>Environ 1 h, suivie d'un temps d'échange à la bibliothèque quand le programme le permet.</dd></div>
+        <div><dt>Langues</dt><dd>Français, wolof ou anglais, selon le guide.</dd></div>
+        <div><dt>Groupes</dt><dd>Jusqu'à 12 personnes par créneau. Pas de visite sans rendez-vous.</dd></div>
+        <div><dt>Sur place</dt><dd>On ne touche pas les œuvres et on ne déplace pas les objets. Les livres de la bibliothèque se consultent sur place.</dd></div>
+        <div><dt>Accessibilité</dt><dd>Accès par la plage et le sable. Écrivez-nous avant la visite pour préparer votre venue.</dd></div>
+        <div><dt>Questions</dt><dd>Téléphone et WhatsApp : <span style="white-space:nowrap">+221 77 550 57 25</span></dd></div>
+      </dl>
+      <p class="note">Durée, langues, capacité et accès : informations d'exemple à confirmer par la galerie.</p>
+    </div>
+    <form class="book" id="book" novalidate aria-labelledby="bk-h">
+      <div class="bf" id="bf">
+        <h3 id="bk-h">Demander une visite guidée</h3>
+        <p class="step" id="d-l">1. Choisissez une date</p>
+        <div class="days" id="days" role="group" aria-labelledby="d-l"></div>
+        <p class="step" id="s-l">2. Choisissez un créneau</p>
+        <div class="slots" id="slots" role="group" aria-labelledby="s-l"></div>
+        <div class="row2">
+          <div class="lb"><span id="p-l">Personnes</span><div class="stp" role="group" aria-labelledby="p-l"><button type="button" id="minus" aria-label="Retirer une personne">−</button><output id="ppl" aria-live="polite">2</output><button type="button" id="plus" aria-label="Ajouter une personne">+</button></div></div>
+          <label for="lang">Langue de visite<select id="lang"><option value="français">Français</option><option value="wolof">Wolof</option><option value="anglais">Anglais</option></select></label>
+        </div>
+        <label for="bn">Nom<input id="bn" autocomplete="name" aria-describedby="bne"></label><span class="err" id="bne" aria-live="polite"></span>
+        <label for="be">E-mail<input id="be" type="email" autocomplete="email" aria-describedby="bee"></label><span class="err" id="bee" aria-live="polite"></span>
+        <label for="bp">Téléphone ou WhatsApp (facultatif)<input id="bp" type="tel" autocomplete="tel"></label>
+        <p class="sum" id="bsum"></p>
+        <button class="btn wide" type="submit">Envoyer ma demande</button>
+        <p class="fine">Aucun paiement. Votre demande reste en attente jusqu'à la confirmation de l'équipe.</p>
+      </div>
+      <div class="ok" id="bok" hidden tabindex="-1">
+        <p class="pend">En attente de confirmation</p>
+        <h3>Demande reçue</h3>
+        <p class="sum" id="bokt"></p>
+        <p>Référence de demande : <b id="ref"></b></p>
+        <p>L'équipe vérifie la disponibilité du guide, puis vous envoie la confirmation, le point de rendez-vous et les indications pour la traversée. Aucun paiement n'est demandé.</p>
+        <p class="fine">Maquette : aucune demande n'est transmise.</p>
+        <button type="button" class="btn ghost" id="again">Modifier ma demande</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="band bx" id="galerie" aria-labelledby="ga-h">
+  <div class="wrap gg">
+    <div class="gt">
+      <h2 id="ga-h">Penc, un lieu de discussion. 1.9, une question.</h2>
+      <p>En wolof, « pénc » désigne l'espace où l'on se réunit pour discuter. « 1.9 » renvoie à la question qui traverse l'œuvre d'Abdoulaye Diallo : quelle humanité pour demain ?</p>
+      <p>Né en 1952, ingénieur en télécommunications devenu peintre en 2011, il travaille dans sa maison de l'île de Ngor. Ses grands formats interrogent la politique, la technologie, le climat et l'éthique. En 2021, il y ouvre Penc 1.9 : galerie, résidence, bibliothèque et espaces de réflexion.</p>
+      <img class="sig" src="img/signature.png" width="792" height="394" alt="Signature d'Abdoulaye Diallo">
+      <a class="more" href="#galerie">Lire la biographie complète →</a>
+    </div>
+    <div>
+      <h3>Une vie, deux métiers, un lieu</h3>
+      <div class="bar" role="img" aria-label="Frise de 1952 à aujourd'hui : ingénieur de 1952 à 2011, peintre depuis 2011, Penc 1.9 depuis 2021">
+        <div class="seg" style="flex:59;background:#0b3d91">Ingénieur en télécommunications</div>
+        <div class="seg" style="flex:10;background:#f6c21c"></div>
+        <div class="seg" style="flex:5;background:#c8231b"></div>
+      </div>
+      <div class="ends"><span>1952</span><span>2026</span></div>
+      <ol class="ms">
+        <li><i style="background:#0b3d91"></i><b>1952</b><span>Naissance d'Abdoulaye Diallo.</span></li>
+        <li><i style="background:#f6c21c"></i><b>2011</b><span>Début de la peinture, sur l'île de Ngor.</span></li>
+        <li><i style="background:#f6c21c"></i><b>2018</b><span>Exposition à la bibliothèque de l'UCAD, pendant Dak'Art.</span></li>
+        <li><i style="background:#c8231b"></i><b>2021</b><span>Ouverture de Penc 1.9.</span></li>
+      </ol>
+      <p class="note" style="margin-top:22px">Sources : notice DACS ; Audrey Lang, OkayAfrica, 2018 ; EnQuête, juillet 2021.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band bx sup" id="soutenir" aria-labelledby="so-h">
+  <div class="wrap sg">
+    <div>
+      <h2 id="so-h">Soutenez l'art</h2>
+      <p>La visite est gratuite et le restera. Votre contribution est libre : elle ne conditionne ni l'entrée ni la confirmation d'un rendez-vous. Elle aide à entretenir :</p>
+      <ul class="uses"><li>l'atelier</li><li>la galerie</li><li>la bibliothèque</li><li>les chambres</li><li>les jardins</li></ul>
+      <figure class="sfig"><div class="ph"><img src="img/terrasse-ocean.jpg" width="576" height="1024" loading="lazy" alt="La terrasse en mosaïque de Penc 1.9, devant l'océan et les palmiers" style="object-position:50% 66%"></div></figure>
+    </div>
+    <form class="give" id="give" novalidate aria-labelledby="gi-h">
+      <div class="gf" id="gf">
+        <h3 id="gi-h">Faire une contribution</h3>
+        <p class="step" id="a-l">Montant en FCFA</p>
+        <div class="amts" id="amts" role="group" aria-labelledby="a-l"></div>
+        <label for="ga">Autre montant (1 000 FCFA minimum)<input id="ga" inputmode="numeric" placeholder="Ex. 15 000" aria-describedby="gae"></label><span class="err" id="gae" aria-live="polite"></span>
+        <fieldset style="border:0;padding:0;margin:0;display:grid;gap:8px"><legend class="step" style="margin-bottom:8px">Moyen de paiement</legend>
+          <div class="meths"><label class="meth"><input type="radio" name="gm" value="Wave" checked>Wave</label><label class="meth"><input type="radio" name="gm" value="Orange Money">Orange Money</label></div>
+        </fieldset>
+        <button class="btn wide" type="submit" id="gb">Continuer</button>
+        <p class="fine">Vous serez redirigé vers le service de paiement choisi. Aucune donnée bancaire n'est saisie sur ce site.</p>
+      </div>
+      <div class="ok" id="gok" hidden tabindex="-1">
+        <p class="pend">Étape suivante : paiement</p>
+        <h3>Vérifiez votre contribution</h3>
+        <p id="grt"></p>
+        <dl class="mini"><div><dt>Bénéficiaire</dt><dd>Atelier Penc 1.9 (compte à confirmer)</dd></div><div><dt>Affectation</dt><dd>Entretien du lieu</dd></div><div><dt>Après paiement</dt><dd>Accusé de réception par message</dd></div></dl>
+        <p class="fine">Maquette : aucun paiement n'est effectué.</p>
+        <button type="button" class="btn ghost" id="gback">Modifier le montant</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="band bx collab" id="collaborer" aria-labelledby="co-h">
+  <div class="wrap cg">
+    <div>
+      <h2 id="co-h">Collaborer avec Penc 1.9</h2>
+      <p>Galeries, collectionneurs, institutions : parlons d'un échange d'exposition, d'un prêt, d'une recherche ou d'une rencontre avec l'artiste.</p>
+      <a class="btn y" href="#contact">Ouvrir une conversation</a>
+      <p class="fine">Une demande n'engage ni la galerie ni la disponibilité du lieu. Nous répondons sous cinq jours ouvrés (délai à confirmer).</p>
+    </div>
+    <ul class="formats">
+      <li><b>Échange d'exposition</b><span>Accueillir ou présenter un accrochage croisé.</span></li>
+      <li><b>Prêt d'œuvres</b><span>Pour une exposition, avec conditions et assurances à définir.</span></li>
+      <li><b>Recherche et archives</b><span>Étudiants, commissaires, chercheurs.</span></li>
+      <li><b>Conversation avec l'artiste</b><span>Rencontre privée ou publique à la bibliothèque.</span></li>
+      <li><b>Programme commun</b><span>Ateliers, résidences, médiation avec vos publics.</span></li>
+      <li><b>Événement ou usage du lieu</b><span>Date, public, format et budget indicatif à partager.</span></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="ft bx" id="contact">
+  <div class="wrap news">
+    <div><h3>Restez connectés</h3><p class="fine">Rejoignez la newsletter de Penc 1.9 : expositions, rencontres et dates de visite.</p></div>
+    <form id="nl" novalidate><label for="nle" style="position:absolute;left:-999px">Adresse e-mail</label><input id="nle" type="email" autocomplete="email" placeholder="Adresse e-mail"><button class="btn" type="submit">S'abonner</button></form>
+    <p class="fine" id="nlm" aria-live="polite" style="flex-basis:100%;margin:0"></p>
+  </div>
+  <div class="wrap fg">
+    <div>
+      <p class="logo" style="margin:0"><b>Penc 1.9</b><span>Atelier · Île de Ngor</span></p>
+      <p>2ème Plage, Île de Ngor<br>Dakar, Sénégal</p>
+      <p>Téléphone et WhatsApp : <a class="tel" href="tel:+221775505725">+221 77 550 57 25</a><br>Instagram : @lebergerdeliledengor</p>
+    </div>
+    <div><h3>Visiter</h3><a href="#visiter">Réserver une visite</a><a href="#visiter">Accès à l'île</a><a href="#visiter">Règles de visite</a><a href="#visiter">Questions fréquentes</a></div>
+    <div><h3>La galerie</h3><a href="#galerie">L'artiste</a><a href="#oeuvres">Œuvres & médias</a><a href="#programme">Expositions & événements</a><a href="#collaborer">Collaborer</a></div>
+    <div><h3>Soutenir</h3><a href="#soutenir">Faire une contribution</a><a href="#collaborer">Partenariats</a><a href="#contact">Contact</a></div>
+  </div>
+  <div class="wrap legal"><span>© 2026 Atelier Penc 1.9</span><a href="#contact">Termes d'utilisation</a><a href="#contact">Confidentialité</a><span>Maquette de conception : contenus d'exemple signalés.</span></div>
+</footer>
+<div class="mbar" id="mbar"><a class="btn wide" href="#visiter">Réserver une visite · gratuit</a></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const rail=$('rail');
+
+const EV=[
+  {d:'12',m:'déc.',k:'free',l:'Gratuit sur inscription',t:'Conversation à la bibliothèque',meta:'Sam. 12 déc. · 16:30 · Bibliothèque · 20 places',a:"S'inscrire"},
+  {d:'20',m:'déc.',k:'paid',l:'Payant · tarif fixé par la galerie',t:'Couleurs et codes, atelier en famille',meta:'Dim. 20 déc. · 11:30 · Jardin · dès 8 ans · 12 places',a:'Réserver'},
+  {d:'9',m:'janv.',k:'prem',l:'Expérience premium proposée',t:'Visite à la tombée du jour',meta:'Sam. 9 janv. · 18:30 · Galerie · 8 personnes au plus',a:'Demander une date'},
+  {d:'17',m:'janv.',k:'free',l:'Gratuit sur inscription',t:"Lecture des écrits de l'artiste",meta:'Dim. 17 janv. · 16:00 · Bibliothèque · 15 places',a:"S'inscrire"}
+];
+$('evs').innerHTML=EV.map(e=>`<li><time><b>${e.d}</b>${e.m}</time><div><p class="tags"><span class="chip ${e.k}">${e.l}</span></p><h3>${e.t}</h3><p class="meta">${e.meta}</p></div><a class="btn ghost sm" href="#programme">${e.a}</a></li>`).join('');
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+const hs=$('slides'),n=hs.children.length,cur=()=>Math.round(hs.scrollLeft/hs.clientWidth);
+const goHero=i=>hs.scrollTo({left:((i+n)%n)*hs.clientWidth,behavior:reduce});
+$('hp').onclick=()=>goHero(cur()-1);
+$('hn').onclick=()=>goHero(cur()+1);
+let raf=0;
+hs.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{$('count').textContent=`${cur()+1} / ${n}`})});
+const keys=(el,f)=>el.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();f(e.key==='ArrowRight'?1:-1)}});
+keys(hs,d=>goHero(cur()+d));
+const step=d=>rail.scrollBy({left:d*rail.clientWidth*.8,behavior:reduce});
+$('rp').onclick=()=>step(-1);
+$('rn').onclick=()=>step(1);
+keys(rail,step);
+
+const mb=$('mb'),dr=$('drawer');
+const setMenu=o=>{dr.hidden=!o;mb.setAttribute('aria-expanded',String(o));mb.textContent=o?'Fermer':'Menu'};
+mb.onclick=()=>setMenu(dr.hidden);
+dr.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+
+const T=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Dakar'}).format(new Date()).split('-').map(Number);
+const f=o=>new Intl.DateTimeFormat('fr-FR',{timeZone:'UTC',...o});
+const cap1=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const CAP=[12,7,4,0,9,2,12,5];
+const DAYS=Array.from({length:14},(_,i)=>{const d=new Date(Date.UTC(T[0],T[1]-1,T[2]+i+1)),w=d.getUTCDay(),dn=d.getUTCDate();const st=w===5?'closed':dn%6===0?'none':'open';return{d,st,slots:st==='open'?['11:30','14:00','16:30'].map((h,j)=>({h,left:CAP[(dn+j*3)%8]})):[]}});
+let sd=Math.max(0,DAYS.findIndex(x=>x.slots.some(s=>s.left>0))),ss=-1,ppl=2;
+const maxP=()=>{const s=DAYS[sd].slots[ss];return s?Math.min(12,s.left):1};
+function renderDays(){$('days').innerHTML=DAYS.map((x,i)=>`<button type="button" class="day" aria-pressed="${i===sd}" ${x.st!=='open'?'disabled':''} data-i="${i}" aria-label="${f({weekday:'long',day:'numeric',month:'long'}).format(x.d)}${x.st==='closed'?', fermé':x.st==='none'?', aucune visite ouverte':''}"><small>${f({weekday:'short'}).format(x.d)}</small><b>${x.d.getUTCDate()}</b><small>${x.st==='closed'?'Fermé':x.st==='none'?'Non ouvert':f({month:'short'}).format(x.d)}</small></button>`).join('')}
+function renderSlots(){const x=DAYS[sd];if(!x.slots[ss]||!x.slots[ss].left)ss=x.slots.findIndex(s=>s.left>0);$('slots').innerHTML=x.slots.map((s,j)=>`<button type="button" class="slot" aria-pressed="${j===ss}" ${s.left?'':'disabled'} data-j="${j}"><b>${s.h}</b><small>${s.left?s.left+(s.left>1?' places':' place'):'Complet'}</small></button>`).join('');ppl=Math.min(ppl,maxP());renderSum()}
+function renderSum(){$('ppl').textContent=ppl;const x=DAYS[sd],s=x.slots[ss];$('bsum').textContent=s?`${cap1(f({weekday:'long',day:'numeric',month:'long'}).format(x.d))} · ${s.h} · ${ppl} ${ppl>1?'personnes':'personne'} · visite en ${$('lang').value}`:'Aucun créneau disponible ce jour-là.';$('minus').disabled=ppl<=1;$('plus').disabled=ppl>=maxP()}
+$('days').onclick=e=>{const b=e.target.closest('.day');if(!b||b.disabled)return;sd=+b.dataset.i;ss=-1;renderDays();renderSlots()};
+$('slots').onclick=e=>{const b=e.target.closest('.slot');if(!b||b.disabled)return;ss=+b.dataset.j;renderSlots()};
+$('minus').onclick=()=>{ppl=Math.max(1,ppl-1);renderSum()};
+$('plus').onclick=()=>{ppl=Math.min(maxP(),ppl+1);renderSum()};
+$('lang').onchange=renderSum;
+renderDays();renderSlots();
+$('book').addEventListener('submit',e=>{
+  e.preventDefault();let first=null;
+  const chk=(id,ok,msg)=>{$(id).setAttribute('aria-invalid',String(!ok));$(id+'e').textContent=ok?'':msg;if(!ok&&!first)first=$(id)};
+  chk('bn',$('bn').value.trim().length>1,'Indiquez votre nom.');
+  chk('be',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('be').value.trim()),'Indiquez une adresse e-mail valide.');
+  if(first){first.focus();return}
+  if(ss<0)return;
+  const x=DAYS[sd];
+  $('bokt').textContent=$('bsum').textContent;
+  $('ref').textContent='DMD-'+String(x.d.getUTCMonth()+1).padStart(2,'0')+String(x.d.getUTCDate()).padStart(2,'0')+'-'+Math.random().toString(36).slice(2,5).toUpperCase();
+  $('bf').hidden=true;$('bok').hidden=false;$('bok').focus();
+});
+$('again').onclick=()=>{$('bok').hidden=true;$('bf').hidden=false;$('bn').focus()};
+
+const nf=new Intl.NumberFormat('fr-FR'),fc=v=>nf.format(v)+' FCFA';
+const AM=[2000,5000,10000,25000];let amt=5000;
+const meth=()=>document.querySelector('[name=gm]:checked').value;
+$('amts').innerHTML=AM.map(a=>`<button type="button" class="amt" data-a="${a}" aria-pressed="false">${nf.format(a)}</button>`).join('');
+function upd(){const custom=$('ga').value.trim()!=='';[...$('amts').children].forEach(b=>b.setAttribute('aria-pressed',String(!custom&&+b.dataset.a===amt)));$('gb').textContent=`Continuer avec ${meth()}${amt?' · '+fc(amt):''}`;$('gae').textContent='';$('ga').removeAttribute('aria-invalid')}
+$('amts').onclick=e=>{const b=e.target.closest('.amt');if(!b)return;amt=+b.dataset.a;$('ga').value='';upd()};
+$('ga').oninput=()=>{const v=parseInt($('ga').value.replace(/\D/g,''),10);amt=isNaN(v)?0:v;upd()};
+document.querySelectorAll('[name=gm]').forEach(r=>r.onchange=upd);
+upd();
+$('give').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(amt<1000){$('gae').textContent='Le montant minimum est de 1 000 FCFA.';$('ga').setAttribute('aria-invalid','true');$('ga').focus();return}
+  $('grt').textContent=`Vous allez quitter le site pour finaliser votre contribution de ${fc(amt)} sur ${meth()}.`;
+  $('gf').hidden=true;$('gok').hidden=false;$('gok').focus();
+});
+$('gback').onclick=()=>{$('gok').hidden=true;$('gf').hidden=false};
+
+$('nl').addEventListener('submit',e=>{e.preventDefault();const ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('nle').value.trim());$('nle').setAttribute('aria-invalid',String(!ok));$('nlm').textContent=ok?"Merci ! Maquette : aucune inscription n'est enregistrée.":'Indiquez une adresse e-mail valide.'});
+
+const mbar=$('mbar');
+const io=new IntersectionObserver(es=>es.forEach(en=>mbar.classList.toggle('off',en.isIntersecting)),{threshold:0});
+io.observe($('visiter'));
+}
+</script>
+</body>
+</html>
