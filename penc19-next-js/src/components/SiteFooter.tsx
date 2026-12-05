@@ -2,11 +2,12 @@ import Link from "next/link";
 import { href, type Lang } from "@/lib/i18n";
 import { getDict } from "@/lib/dictionaries";
 import { R } from "@/lib/routes";
-import { SITE } from "@/lib/site";
+import { getContent } from "@/lib/content";
 import NewsletterForm from "./NewsletterForm";
 
-export default function SiteFooter({ lang }: { lang: Lang }) {
+export default async function SiteFooter({ lang }: { lang: Lang }) {
   const d = getDict(lang);
+  const { site: SITE } = await getContent(lang);
   const f = d.footer;
   const h = (p: string) => href(lang, p);
   const visit = [R.book, `${R.visiter}#acces`, `${R.visiter}#regles`, `${R.visiter}#questions`];

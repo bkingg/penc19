@@ -1,15 +1,5 @@
 import {defineField, defineType} from 'sanity'
-
-const localized = (name: string, title: string, type: 'string' | 'text' = 'string') =>
-  defineField({
-    name,
-    title,
-    type: 'object',
-    fields: [
-      defineField({name: 'fr', title: 'Français', type}),
-      defineField({name: 'en', title: 'English', type}),
-    ],
-  })
+import {lstring, ltext} from './locale'
 
 /** "The artist in the media": articles, videos, audio, writings and books. */
 export default defineType({
@@ -17,7 +7,7 @@ export default defineType({
   title: 'Média',
   type: 'document',
   fields: [
-    {...localized('title', 'Titre'), validation: (r) => r.required()},
+    lstring('title', 'Titre', {required: true}),
     defineField({
       name: 'kind',
       title: 'Type',
@@ -39,13 +29,16 @@ export default defineType({
       type: 'string',
       options: {list: [{title: 'Français', value: 'fr'}, {title: 'Anglais', value: 'en'}, {title: 'Wolof', value: 'wo'}]},
     }),
-    localized('dateLabel', 'Date (texte affiché)'),
-    localized('description', 'Contexte', 'text'),
+    lstring('dateLabel', 'Date (texte affiché)', {description: 'Ex. 2 juillet 2018 / 2 July 2018'}),
+    ltext('description', 'Contexte'),
     defineField({name: 'url', title: 'Lien', type: 'url', description: 'Article, vidéo ou page externe.'}),
     defineField({name: 'file', title: 'Ou fichier', type: 'file'}),
     defineField({name: 'credit', title: 'Crédit et droits', type: 'string', description: 'Auteur, éditeur, autorisation obtenue…'}),
     defineField({name: 'order', title: 'Ordre d’affichage', type: 'number'}),
   ],
   orderings: [{title: 'Ordre', name: 'order', by: [{field: 'order', direction: 'asc'}]}],
-  preview: {select: {title: 'title.fr', subtitle: 'kind'}},
+  preview: {
+    select: {fr: 'title.fr', en: 'title.en', kind: 'kind'},
+    prepare: ({fr, en, kind}) => ({title: fr || en, subtitle: [kind, en ? null : 'EN manquant'].filter(Boolean).join(' · ')}),
+  },
 })

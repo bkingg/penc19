@@ -1,26 +1,21 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { PortableText } from "next-sanity";
 import { href, type Lang } from "@/lib/i18n";
 import { getDict } from "@/lib/dictionaries";
 import { longDay, todayInDakar } from "@/lib/dates";
 import { chipClass, chipLabel, placesLeft } from "@/lib/events";
 import { R } from "@/lib/routes";
-import { sanityFetch } from "@/sanity/client";
-import { EVENT_BY_SLUG, type EventDetail } from "@/sanity/queries";
+import { eventBySlug, eventTranslationSlug } from "@/lib/data";
 import { hotspotPosition, urlFor } from "@/sanity/image";
 import PageIntro from "@/components/PageIntro";
 import EventRegistrationForm from "@/components/EventRegistrationForm";
 
 export const revalidate = 60;
 
-async function getEvent(lang: Lang, slug: string) {
-  return sanityFetch<EventDetail | null>({ query: EVENT_BY_SLUG, params: { language: lang, slug }, tags: ["event"] })
-    .then((ev) => (ev ? { ...ev, title: ev.title?.trim() ?? "" } : null))
-    .catch(() => null);
-}
+const getEvent = eventBySlug;
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang; slug: string }> }): Promise<Metadata> {
   const { lang, slug } = await params;
@@ -39,7 +34,12 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
 export default async function EventPage({ params }: { params: Promise<{ lang: Lang; slug: string }> }) {
   const { lang, slug } = await params;
   const ev = await getEvent(lang, slug);
-  if (!ev) notFound();
+  if (!ev) {
+    // Switching language on an event of the previous site: go to its translation.
+    const other = await eventTranslationSlug(lang, slug);
+    if (other && other !== slug) redirect(href(lang, `/programme/${other}`));
+    notFound();
+  }
 
   const d = getDict(lang);
   const p = d.programme;

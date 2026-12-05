@@ -4,17 +4,18 @@ import type { Lang } from "@/lib/i18n";
 import { getDict } from "@/lib/dictionaries";
 import GallerySection from "@/components/sections/GallerySection";
 import CollabSection from "@/components/sections/CollabSection";
+import { getContent } from "@/lib/content";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
   const { lang } = await params;
-  const g = getDict(lang).gallery;
-  return { title: g.title, description: g.p1 };
+  const { gallery: g } = await getContent(lang);
+  return { title: g.title, description: g.paragraphs[0] };
 }
 
 export default async function GalleryPage({ params }: { params: Promise<{ lang: Lang }> }) {
   const { lang } = await params;
   const d = getDict(lang);
-  const g = d.gallery;
+  const { gallery: g } = await getContent(lang);
   return (
     <>
       <GallerySection lang={lang} full />
@@ -26,8 +27,8 @@ export default async function GalleryPage({ params }: { params: Promise<{ lang: 
           <div>
             <h2 id="pl-h">{g.placeTitle}</h2>
             <ul className="place">
-              {g.place.map(([b, s]) => (
-                <li key={b}>
+              {g.place.map(([b, s], i) => (
+                <li key={i}>
                   <b>{b}</b>
                   <span>{s}</span>
                 </li>

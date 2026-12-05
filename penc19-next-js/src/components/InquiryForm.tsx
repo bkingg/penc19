@@ -9,7 +9,20 @@ type Kind = "contact" | "collaboration";
 const EMPTY = { name: "", email: "", phone: "", organisation: "", format: "", date: "", audience: "", budget: "", message: "", website: "" };
 
 /** Contact message or collaboration proposal. */
-export default function InquiryForm({ lang, kind, id, title }: { lang: Lang; kind: Kind; id: string; title: string }) {
+export default function InquiryForm({
+  lang,
+  kind,
+  id,
+  title,
+  formats = [],
+}: {
+  lang: Lang;
+  kind: Kind;
+  id: string;
+  title: string;
+  /** Collaboration types offered in the list. */
+  formats?: string[];
+}) {
   const d = getDict(lang);
   const t = d.inquiry;
   const [v, setV] = useState(EMPTY);
@@ -98,7 +111,7 @@ export default function InquiryForm({ lang, kind, id, title }: { lang: Lang; kin
             {t.format}
             <select id={`${id}-format`} value={v.format} onChange={set("format")} aria-invalid={!!errs.format || undefined}>
               <option value="">{t.formatPick}</option>
-              {d.collab.formats.map(([b]) => (
+              {(formats.length ? formats : d.collab.formats.map(([b]) => b)).map((b) => (
                 <option key={b} value={b}>
                   {b}
                 </option>

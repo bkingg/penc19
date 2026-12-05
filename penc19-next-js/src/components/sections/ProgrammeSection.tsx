@@ -5,6 +5,7 @@ import { getDict } from "@/lib/dictionaries";
 import { fullDate } from "@/lib/dates";
 import { R } from "@/lib/routes";
 import type { EventSummary } from "@/sanity/queries";
+import { getContent } from "@/lib/content";
 import EventList from "../EventList";
 
 /** Home page programme: the permanent exhibition, the next events and the latest past one. */
@@ -47,12 +48,12 @@ export default function ProgrammeSection({
   );
 }
 
-export function Featured({ lang }: { lang: Lang }) {
-  const f = getDict(lang).programme.featured;
+export async function Featured({ lang }: { lang: Lang }) {
+  const { featured: f } = await getContent(lang);
   return (
     <article className="feat">
       <figure className="ph">
-        <Image src="/img/escalier-rouge.jpg" alt={f.alt} fill sizes="(max-width: 900px) 100vw, 40vw" style={{ objectPosition: "50% 20%" }} />
+        <Image src={f.img.src} alt={f.img.alt} fill sizes="(max-width: 900px) 100vw, 40vw" style={{ objectPosition: f.img.pos }} />
       </figure>
       <p className="when">{f.when}</p>
       <h3>{f.title}</h3>

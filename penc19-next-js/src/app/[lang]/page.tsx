@@ -2,7 +2,7 @@ import { href, type Lang } from "@/lib/i18n";
 import { getDict } from "@/lib/dictionaries";
 import { longDay } from "@/lib/dates";
 import { medal, PALETTES } from "@/lib/mosaic";
-import { R } from "@/lib/routes";
+import { getContent } from "@/lib/content";
 import { latestPastEvent, mediaItems, upcomingEvents } from "@/lib/data";
 import { hotspotPosition, urlFor } from "@/sanity/image";
 import HeroCarousel, { type HeroSlide } from "@/components/sections/HeroCarousel";
@@ -19,31 +19,17 @@ export const revalidate = 60;
 export default async function Home({ params }: { params: Promise<{ lang: Lang }> }) {
   const { lang } = await params;
   const d = getDict(lang);
-  const [events, lastPast, media] = await Promise.all([upcomingEvents(lang, 4), latestPastEvent(lang), mediaItems(lang)]);
+  const [events, lastPast, media, content] = await Promise.all([upcomingEvents(lang, 4), latestPastEvent(lang), mediaItems(lang), getContent(lang)]);
   const h = d.hero;
   const grout = "rgba(0,0,0,.18)";
+  const MOSAIC = { "": PALETTES.RED, b: PALETTES.BLUE, k: PALETTES.DARK };
 
-  const slides: HeroSlide[] = [
-    {
-      img: { src: "/img/artiste-boubou-bleu.jpg", w: 1290, h: 860, alt: h.intro.alt, pos: "50% 35%" },
-      tone: "",
-      when: h.intro.when,
-      title: h.intro.title,
-      text: h.intro.text,
-      cta: { href: href(lang, R.book), label: h.intro.cta },
-      more: { href: href(lang, R.galerie), label: h.intro.more },
-      mosaic: medal(PALETTES.RED, grout, 1),
-    },
-    {
-      img: { src: "/img/ile-plage.jpg", w: 1000, h: 1778, alt: h.island.alt, pos: "50% 53%" },
-      tone: "b",
-      when: h.island.when,
-      title: h.island.title,
-      text: h.island.text,
-      cta: { href: href(lang, R.visiter), label: h.island.cta },
-      mosaic: medal(PALETTES.BLUE, grout, 2),
-    },
-  ];
+  const slides: HeroSlide[] = content.slides.map((sl, i) => ({
+    ...sl,
+    cta: { ...sl.cta, href: href(lang, sl.cta.href) },
+    more: sl.more && { ...sl.more, href: href(lang, sl.more.href) },
+    mosaic: medal(MOSAIC[sl.tone], grout, i + 1),
+  }));
 
   // Third slide: the next event, when there is one.
   const next = events[0];
@@ -57,7 +43,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
       title: next.title,
       text: next.excerpt || "",
       cta: { href: href(lang, `/programme/${next.slug}#inscription`), label: d.programme.ctas[next.access] },
-      mosaic: medal(PALETTES.DARK, grout, 3),
+      mosaic: medal(PALETTES.DARK, grout, slides.length + 1),
     });
   }
 

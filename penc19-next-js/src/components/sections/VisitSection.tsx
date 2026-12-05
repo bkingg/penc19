@@ -2,15 +2,16 @@ import Image from "next/image";
 import type { Lang } from "@/lib/i18n";
 import { getDict } from "@/lib/dictionaries";
 import { frieze, GRAINS, PALETTES } from "@/lib/mosaic";
-import { SITE } from "@/lib/site";
+import { getContent } from "@/lib/content";
 import Mosaic from "../Mosaic";
 import BookingForm from "../BookingForm";
 
 const FACT_IDS = ["", "acces", "", "", "", "regles", ""];
 
 /** Blue band: practical facts and the booking form. */
-export default function VisitSection({ lang, headingLevel = 2 }: { lang: Lang; headingLevel?: 1 | 2 }) {
+export default async function VisitSection({ lang, headingLevel = 2 }: { lang: Lang; headingLevel?: 1 | 2 }) {
   const v = getDict(lang).visit;
+  const { visit: c, site: SITE } = await getContent(lang);
   const H = headingLevel === 1 ? "h1" : "h2";
   return (
     <>
@@ -19,17 +20,17 @@ export default function VisitSection({ lang, headingLevel = 2 }: { lang: Lang; h
         <Mosaic cols={PALETTES.BLUE} grout="#08327a" seed={5} className="mz-visit" />
         <div className="wrap vg">
           <div>
-            <H id="vi-h">{v.title}</H>
-            <p className="lead">{v.lead}</p>
+            <H id="vi-h">{c.title}</H>
+            <p className="lead">{c.lead}</p>
             <figure className="vfig">
               <div className="ph">
-                <Image src="/img/pirogues-ngor.jpg" alt={v.figAlt} fill sizes="(max-width: 900px) 100vw, 45vw" style={{ objectPosition: "50% 66%" }} />
+                <Image src={c.img.src} alt={c.img.alt} fill sizes="(max-width: 900px) 100vw, 45vw" style={{ objectPosition: c.img.pos }} />
               </div>
-              <figcaption>{v.figCaption}</figcaption>
+              <figcaption>{c.caption}</figcaption>
             </figure>
             <dl className="facts">
-              {v.facts.map(([dt, dd], i) => (
-                <div key={dt} id={FACT_IDS[i] || undefined}>
+              {c.facts.map(([dt, dd], i) => (
+                <div key={`${i}-${dt}`} id={FACT_IDS[i] || undefined}>
                   <dt>{dt}</dt>
                   <dd>{dd}</dd>
                 </div>

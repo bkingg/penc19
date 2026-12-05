@@ -3,7 +3,7 @@ import Link from "next/link";
 import { href, type Lang } from "@/lib/i18n";
 import { getDict } from "@/lib/dictionaries";
 import { R } from "@/lib/routes";
-import { SITE } from "@/lib/site";
+import { getContent } from "@/lib/content";
 import PageIntro from "@/components/PageIntro";
 import InquiryForm from "@/components/InquiryForm";
 
@@ -17,6 +17,7 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
   const { lang } = await params;
   const d = getDict(lang);
   const c = d.contact;
+  const { site: SITE } = await getContent(lang);
   return (
     <>
       <PageIntro lang={lang} title={c.title} text={c.intro} />
@@ -45,6 +46,14 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
                   </a>
                 </dd>
               </div>
+              {SITE.email && (
+                <div>
+                  <dt>E-mail</dt>
+                  <dd>
+                    <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+                  </dd>
+                </div>
+              )}
               <div>
                 <dt>{c.instagram}</dt>
                 <dd>

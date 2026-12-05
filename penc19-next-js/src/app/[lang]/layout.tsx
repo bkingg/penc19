@@ -5,6 +5,7 @@ import "../globals.css";
 import { isValidLanguage, languages, type Lang } from "@/lib/i18n";
 import { getDict } from "@/lib/dictionaries";
 import { siteUrl } from "@/lib/site";
+import { getContent } from "@/lib/content";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import MobileBar from "@/components/MobileBar";
@@ -47,6 +48,7 @@ export default async function LangLayout({
   const { lang } = await params;
   if (!isValidLanguage(lang)) notFound();
   const d = getDict(lang as Lang);
+  const { site } = await getContent(lang as Lang);
 
   return (
     <html lang={lang} className={archivo.variable}>
@@ -54,7 +56,7 @@ export default async function LangLayout({
         <a className="skip" href="#main">
           {d.skip}
         </a>
-        <SiteHeader lang={lang} />
+        <SiteHeader lang={lang} site={site} />
         <main id="main">{children}</main>
         <SiteFooter lang={lang} />
         <MobileBar lang={lang} />
@@ -67,7 +69,7 @@ export default async function LangLayout({
               "@type": "ArtGallery",
               name: "Atelier Pénc 1.9",
               url: siteUrl(),
-              telephone: "+221775505725",
+              telephone: site.phoneTel,
               isAccessibleForFree: true,
               address: { "@type": "PostalAddress", streetAddress: "2ème Plage, Île de Ngor", addressLocality: "Dakar", addressCountry: "SN" },
             }),

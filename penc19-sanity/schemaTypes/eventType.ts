@@ -1,5 +1,7 @@
 import {defineType, defineField} from 'sanity'
+import {lblock, limage, lstring, ltext} from './locale'
 
+/** One event, in French and English. The address is the same in both languages. */
 export default defineType({
   title: 'Événements',
   name: 'event',
@@ -9,15 +11,8 @@ export default defineType({
     {name: 'access', title: 'Accès et places'},
   ],
   fields: [
-    defineField({title: 'Titre', name: 'title', type: 'string', group: 'main', validation: (r) => r.required()}),
-    defineField({
-      title: 'Résumé',
-      name: 'excerpt',
-      type: 'text',
-      rows: 3,
-      group: 'main',
-      description: 'Une ou deux phrases, affichées dans le programme et à la une.',
-    }),
+    lstring('title', 'Titre', {required: true, group: 'main'}),
+    ltext('excerpt', 'Résumé', {group: 'main', description: 'Une ou deux phrases, affichées dans le programme et à la une.'}),
     defineField({
       title: 'Date',
       name: 'startDate',
@@ -34,20 +29,19 @@ export default defineType({
       description: 'Format 16:30',
       validation: (r) => r.regex(/^\d{1,2}:\d{2}$/, {name: 'heure'}).warning('Écrivez l’heure comme 16:30'),
     }),
-    defineField({title: 'Lieu', name: 'location', type: 'string', group: 'main', description: 'Ex. Bibliothèque, Jardin, Galerie'}),
-    defineField({title: 'Public', name: 'audience', type: 'string', group: 'main', description: 'Ex. dès 8 ans'}),
+    lstring('location', 'Lieu', {group: 'main', description: 'Ex. Bibliothèque / Library'}),
+    lstring('audience', 'Public', {group: 'main', description: 'Ex. dès 8 ans / from age 8'}),
     defineField({
-      title: 'Slug',
+      title: 'Adresse de la page',
       name: 'slug',
       type: 'slug',
-      options: {source: 'title', maxLength: 96},
+      options: {source: 'title.fr', maxLength: 96},
       group: 'main',
+      description: 'Générée à partir du titre français. Utilisée dans les deux langues.',
       validation: (r) => r.required(),
     }),
-    defineField({name: 'image', type: 'image', title: 'Image', options: {hotspot: true}, group: 'main', fields: [
-      defineField({name: 'alt', type: 'string', title: 'Texte alternatif', description: 'Ce que montre l’image, pour les personnes qui ne la voient pas.'}),
-    ]}),
-    defineField({title: 'Description', name: 'description', type: 'array', of: [{type: 'block'}, {type: 'image'}], group: 'main'}),
+    limage('image', 'Image', {group: 'main'}),
+    lblock('description', 'Description', {group: 'main'}),
     defineField({
       title: 'Type d’accès',
       name: 'access',
@@ -80,14 +74,13 @@ export default defineType({
       description: 'Laissez vide si le nombre n’est pas limité. Les places restantes sont calculées à partir des inscriptions.',
       validation: (r) => r.min(1).integer(),
     }),
-    defineField({name: 'language', type: 'string', readOnly: true, hidden: true}),
   ],
   orderings: [{title: 'Date', name: 'date', by: [{field: 'startDate', direction: 'desc'}]}],
   preview: {
-    select: {title: 'title', date: 'startDate', time: 'time', media: 'image', lang: 'language'},
-    prepare: ({title, date, time, media, lang}) => ({
-      title,
-      subtitle: [date, time, lang?.toUpperCase()].filter(Boolean).join(' · '),
+    select: {fr: 'title.fr', en: 'title.en', date: 'startDate', time: 'time', media: 'image'},
+    prepare: ({fr, en, date, time, media}) => ({
+      title: fr || en || 'Sans titre',
+      subtitle: [date, time, en ? null : 'EN manquant'].filter(Boolean).join(' · '),
       media,
     }),
   },

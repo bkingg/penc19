@@ -6,9 +6,10 @@ import { useEffect, useRef, useState } from "react";
 import { href, languages, type Lang } from "@/lib/i18n";
 import { getDict } from "@/lib/dictionaries";
 import { R } from "@/lib/routes";
+import type { SiteInfo } from "@/lib/content";
 
 /** Utility bar, sticky header with mobile drawer, and the free-admission strip. */
-export default function SiteHeader({ lang }: { lang: Lang }) {
+export default function SiteHeader({ lang, site }: { lang: Lang; site: SiteInfo }) {
   const d = getDict(lang);
   const pathname = usePathname() || `/${lang}`;
   const [open, setOpen] = useState(false);
@@ -36,8 +37,8 @@ export default function SiteHeader({ lang }: { lang: Lang }) {
   ];
   const isCurrent = (p: string) => pathname === href(lang, p) || pathname.startsWith(href(lang, p) + "/");
   const rest = pathname.split("/").slice(2);
-  // Event pages have a different address in each language: send to the programme instead.
-  const otherLangPath = (l: Lang) => (rest[0] === "programme" && rest[1] ? `/${l}/programme` : `/${l}${rest.length ? "/" + rest.join("/") : ""}`);
+  // Event pages keep their address: the event page finds the translation when it differs.
+  const otherLangPath = (l: Lang) => `/${l}${rest.length ? "/" + rest.join("/") : ""}`;
 
   return (
     <>
@@ -45,7 +46,7 @@ export default function SiteHeader({ lang }: { lang: Lang }) {
         <div className="wrap">
           <p className="msg">
             <span className="dot" />
-            {d.util.message}
+            {site.utilMessage}
           </p>
           <nav aria-label={d.util.label}>
             <Link href={href(lang, R.soutenir)}>{d.nav.soutenir}</Link>
@@ -96,7 +97,7 @@ export default function SiteHeader({ lang }: { lang: Lang }) {
       <div className="freebar bx">
         <div className="wrap">
           <p>
-            <b>{d.freebar.strong}</b> {d.freebar.text}
+            <b>{site.freeStrong}</b> {site.freeText}
           </p>
           <Link href={href(lang, R.visiter)}>{d.freebar.link}</Link>
         </div>

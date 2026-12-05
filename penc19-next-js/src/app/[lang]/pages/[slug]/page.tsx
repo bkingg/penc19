@@ -4,13 +4,16 @@ import { PortableText, type PortableTextBlock } from "next-sanity";
 import type { Lang } from "@/lib/i18n";
 import { sanityFetch } from "@/sanity/client";
 import { LEGAL_PAGE } from "@/sanity/queries";
+import { localize, localizeText } from "@/sanity/localize";
 import PageIntro from "@/components/PageIntro";
 
 export const revalidate = 300;
 
-type Legal = { title: string; body?: PortableTextBlock[] } | null;
+type Legal = { title: unknown; body?: unknown } | null;
 const get = (lang: Lang, slug: string) =>
-  sanityFetch<Legal>({ query: LEGAL_PAGE, params: { language: lang, slug }, tags: ["page"] }).catch(() => null);
+  sanityFetch<Legal>({ query: LEGAL_PAGE, params: { language: lang, slug }, tags: ["page", "textPage"] })
+    .then((p) => (p ? { title: localizeText(p.title, lang), body: localize<PortableTextBlock[]>(p.body, lang) } : null))
+    .catch(() => null);
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang; slug: string }> }): Promise<Metadata> {
   const { lang, slug } = await params;

@@ -1,4 +1,5 @@
 import type {StructureResolver} from 'sanity/structure'
+import {SINGLETONS} from './schemaTypes/siteContent'
 
 /** Studio menu: day-to-day tasks first, website content after. */
 export const structure: StructureResolver = (S) => {
@@ -69,25 +70,62 @@ export const structure: StructureResolver = (S) => {
         ),
       S.documentTypeListItem('newsletterSubscriber').title('Newsletter'),
       S.divider(),
+      S.listItem()
+        .title('Contenu du site')
+        .child(
+          S.list()
+            .title('Contenu du site')
+            .items(
+              SINGLETONS.map((doc) =>
+                S.listItem()
+                  .title(doc.title)
+                  .id(doc.type)
+                  .child(S.document().schemaType(doc.type).documentId(doc.type).title(doc.title)),
+              ),
+            ),
+        ),
       S.documentTypeListItem('event').title('Événements'),
       S.documentTypeListItem('mediaItem').title('Médias'),
-      S.documentTypeListItem('page').title('Pages (conditions, confidentialité…)'),
+      S.documentTypeListItem('textPage').title('Pages de texte (conditions, confidentialité…)'),
+      S.listItem()
+        .title('Traductions à compléter')
+        .child(
+          S.documentList()
+            .title('Anglais manquant')
+            .filter(
+              `(_type in ["event", "mediaItem", "textPage"] && defined(title.fr) && !defined(title.en))
+               || (_type == "event" && defined(excerpt.fr) && !defined(excerpt.en))
+               || (_type == "event" && defined(description.fr) && !defined(description.en))`,
+            )
+            .defaultOrdering([{field: '_updatedAt', direction: 'desc'}]),
+        ),
       S.divider(),
-      ...S.documentTypeListItems().filter(
-        (item) =>
-          ![
-            'event',
-            'mediaItem',
-            'page',
-            'visitSlot',
-            'visitRequest',
-            'eventRegistration',
-            'capacityCounter',
-            'donation',
-            'inquiry',
-            'newsletterSubscriber',
-            'translation.metadata',
-          ].includes(item.getId() ?? ''),
-      ),
+      S.listItem()
+        .title('Ancien site')
+        .child(
+          S.list()
+            .title('Ancien site (non utilisé par le nouveau site)')
+            .items(
+              S.documentTypeListItems().filter((item) => LEGACY.includes(item.getId() ?? '')),
+            ),
+        ),
     ])
 }
+
+/** Types from the previous site, kept so no data is lost. */
+const LEGACY = [
+  'page',
+  'menu',
+  'menuItem',
+  'photo_gallery',
+  'siteSettings',
+  'rich_text',
+  'slider',
+  'faq',
+  'logo_list',
+  'call_to_action',
+  'media_text',
+  'temoignages',
+  'video',
+  'textWithLinksBlock',
+]
